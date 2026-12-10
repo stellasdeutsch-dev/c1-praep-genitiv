@@ -36,7 +36,7 @@ img,video{max-width:100%;display:block}
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:inherit;text-decoration:none}
 a:hover{text-decoration:none}
-:focus-visible{outline:3px solid var(--a2);outline-offset:3px}
+:focus-visible{outline:3px solid var(--focus,var(--a1));outline-offset:3px}
 h1,h2,h3,h4,h5{text-transform:none}
 .ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.14em}
 .wrap{position:relative;z-index:1;max-width:1180px;margin-inline:auto;padding-inline:var(--gut)}
@@ -59,7 +59,7 @@ a.pill:hover,button.pill:hover{translate:0 -2px}
 .btn.alt{background:var(--btn2-bg);color:var(--btn2-ink)}
 .btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .btn.ghost:hover{box-shadow:inset 0 0 0 2px currentColor,0 6px 0 var(--btn-sh)}
-.btn.big{min-height:60px;font-size:17px}
+.btn.big{}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .say{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;border:0;background:var(--say-bg);color:var(--say-ink);flex:none;vertical-align:middle;transition:scale .15s,background .2s}
 .say:hover{scale:1.12}
@@ -68,9 +68,9 @@ a.pill:hover,button.pill:hover{translate:0 -2px}
 @keyframes pulse{to{scale:1.15}}
 .no-tts .say{display:none}
 .rv.in{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(30px)}}
-.stg.in>*{animation:pop .6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i,0)*70ms)}
-@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.94)}}
+@keyframes rise{from{transform:translateY(30px)}}
+.stg.in>*{animation:pop .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes pop{from{transform:translateY(18px)}}
 
 /* top bar */
 .topbar{position:sticky;top:0;z-index:30;background:var(--top-bg);color:var(--top-ink);border-bottom:1px solid var(--line)}
@@ -104,29 +104,29 @@ a.pill:hover,button.pill:hover{translate:0 -2px}
 /* flow diagram */
 .flow{margin-top:26px;background:var(--card);padding:18px 14px;position:relative;border-radius:var(--r)}
 @media (min-width:760px){.flow{padding:28px}}
-.flow h5{margin:0 0 14px;font:600 14px/1.2 var(--f-body);color:var(--mute);display:flex;gap:8px;align-items:center}
+.flow .fh{margin:0 0 14px;font:600 14px/1.2 var(--f-body);color:var(--mute);display:flex;gap:8px;align-items:center}
 .fchip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .fq{font:700 clamp(17px,4.6vw,23px)/1.25 var(--f-body);background:var(--fq-bg);color:var(--fq-ink);padding:8px 14px;border-radius:var(--r);display:inline-block}
 .fa{font:700 clamp(16px,4.2vw,20px)/1.2 var(--f-body);color:var(--a1);opacity:0;transform:translateX(-10px);transition:all .4s}
 .fa.on{opacity:1;transform:none}
 .fn{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
-.fqq{border:1.5px solid currentColor;border-radius:var(--r);padding:10px 12px;font:600 14px/1.3 var(--f-body);display:flex;gap:8px;align-items:center;opacity:.45;transition:opacity .3s,background .3s,transform .3s}
+.fqq{border:1.5px dashed currentColor;border-radius:var(--r);padding:10px 12px;font:600 15px/1.35 var(--f-body);display:flex;gap:8px;align-items:center;color:var(--ink2);transition:background .3s,transform .3s,color .3s}
 .fqq .ic{font-size:18px}
 .fy{display:flex;align-items:center;gap:6px;opacity:.28;transition:opacity .3s}
 .fy em{font:700 12px/1 var(--f-body);font-style:normal;display:flex;align-items:center;gap:3px}
-.res{font:700 13px/1.15 var(--f-body);padding:8px 10px;border-radius:var(--r);background:var(--a1);color:var(--on-a1);text-align:center;max-width:150px;transition:scale .4s cubic-bezier(.3,1.7,.5,1),rotate .4s}
+.res{font:700 14px/1.3 var(--f-body);padding:8px 10px;border-radius:var(--r);background:var(--a1);color:var(--on-a1);text-align:center;max-width:150px;transition:scale .4s cubic-bezier(.3,1.7,.5,1),rotate .4s}
 .res.gray{background:var(--mute);color:#fff}
-.fno{display:flex;align-items:center;gap:6px;height:28px;padding-left:22px;font:700 12px/1 var(--f-body);opacity:.25;transition:opacity .3s}
+.fno{display:flex;align-items:center;gap:6px;height:28px;padding-left:22px;font:700 14px/1 var(--f-body);color:var(--mute);transition:color .3s}
 .fno::before{content:"";width:2px;height:100%;background:currentColor}
-.fn.chk .fqq{opacity:1;transform:scale(1.02)}
-.fn.miss .fqq{opacity:.55;transform:none}
-.fn.hit .fqq{opacity:1;background:var(--fq-bg);color:var(--fq-ink);border-color:var(--fq-bg)}
+.fn.chk .fqq{border-style:solid;color:var(--ink);transform:scale(1.02)}
+.fn.miss .fqq{transform:none}
+.fn.hit .fqq{border-style:solid;background:var(--fq-bg);color:var(--fq-ink);border-color:var(--fq-bg)}
 .fn.hit .fy{opacity:1}
 .fn.hit .res{scale:1.1;rotate:-2deg}
-.fno.on{opacity:1}
+.fno.on{color:var(--ink)}
 .fn.else{grid-template-columns:auto}
-.fn.else .res{max-width:none;opacity:.35}
-.fn.else.hit .res{opacity:1}
+.fn.else .res{max-width:none;background:transparent;color:var(--ink2);box-shadow:inset 0 0 0 1.5px currentColor}
+.fn.else.hit .res{background:var(--a1);color:var(--on-a1);box-shadow:none}
 
 /* example rows */
 .exl{margin-top:20px;border-top:1px solid var(--line)}
@@ -183,18 +183,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .num{border-top:2px solid var(--ad-acc);padding-top:10px;text-align:center}
 .num b{font:var(--w-head,700) clamp(32px,9vw,60px)/1 var(--f-head);color:var(--ad-acc);display:block}
 .num span{font:500 13px/1.3 var(--f-body);opacity:.8}
-.story{margin-top:30px;max-width:60ch;font:400 18px/1.55 var(--f-body);opacity:.92}
-.story p{margin:0 0 10px}
+.plat .story{margin-top:30px;max-width:60ch;font:400 18px/1.55 var(--f-body);opacity:.92}
+.plat .story p{margin:0 0 10px}
 .pain{display:grid;gap:14px;margin-top:30px}
 @media (min-width:900px){.pain{grid-template-columns:1fr 1fr;gap:40px}}
-.pain h5{margin:0;font:600 14px/1 var(--f-body);opacity:.65}
+.pain .ph{margin:0;font:600 14px/1 var(--f-body);opacity:.65}
 .pain h3{margin:8px 0 12px;font:var(--w-head,700) clamp(28px,7vw,40px)/1 var(--f-head)}
 .pain ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ad-line)}
 .pain li{padding:13px 0;border-bottom:1px solid var(--ad-line);font:400 16px/1.45 var(--f-body);display:flex;gap:12px;align-items:flex-start}
 .pain li .ic{font-size:22px;color:var(--ad-bad);margin-top:1px}
 .pain .yes li .ic,.pain .yes h3{color:var(--ad-acc)}
 .ladder{margin-top:34px;background:var(--ad-card);padding:20px 16px 14px;border-radius:var(--r)}
-.ladder h5{margin:0;font:600 14px/1 var(--f-body);opacity:.7;display:flex;gap:8px;align-items:center}
+.ladder .lh{margin:0;font:600 14px/1 var(--f-body);opacity:.7;display:flex;gap:8px;align-items:center}
 .steps{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;align-items:end;height:190px;margin-top:18px;position:relative}
 .step{border-radius:var(--r) var(--r) 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font:700 clamp(13px,3.6vw,18px)/1 var(--f-body);transform-origin:bottom}
 .me{position:absolute;left:0;top:0;width:30px;height:30px;z-index:3;border-radius:50%;background:var(--ad-acc);box-shadow:0 0 0 3px var(--dark)}
@@ -257,7 +257,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .fine a{color:var(--ad-acc);font-weight:700;transition:opacity .2s}
 .fine a:hover{opacity:.7}
 .final{margin-top:64px}
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom,0px));background:var(--dark);color:var(--on-dark);display:flex;align-items:center;gap:12px;justify-content:space-between;transform:translateY(110%);transition:transform .45s cubic-bezier(.3,1.2,.5,1)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom,0px));background:var(--dark);color:var(--on-dark);display:flex;align-items:center;gap:12px;justify-content:space-between;transform:translateY(110%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .dock.show{transform:none}
 .dock p{margin:0;font:500 13px/1.3 var(--f-body)}
 .dock p b{font:var(--w-head,700) 24px/1 var(--f-head);color:var(--ad-acc);display:block}
@@ -267,6 +267,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01s!important;scroll-behavior:auto!important}
 }
+.flip.to .fl:has(.fb:empty),.flip:not(.to) .fl:has(.fa:empty){display:none}
+.outro .mega{font-size:clamp(28px,7vw,60px)}
+.stop:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
 /* ===== site 07: old library ===== */
 :root{
@@ -281,14 +284,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   --q-bg:#6B1E2E; --q-ink:#F5ECD9; --q-off:rgba(245,236,217,.25); --q-ok:#E2C58B; --q-okink:#2B2118; --q-bad:#2B2118; --q-line:rgba(245,236,217,.45);
   --ch-hover:rgba(184,137,59,.14);
   --ad-hl:#B8893B; --ad-hl-ink:#2B2118; --ad-acc:#E2C58B; --ad-line:rgba(245,236,217,.22); --ad-bad:#F5ECD9; --ad-card:rgba(245,236,217,.09); --ad-l1:rgba(226,197,139,.35); --ad-l2:rgba(226,197,139,.65);
-  --st1:#F5ECD9; --st1i:#2B2118; --st2:#E2C58B; --st2i:#2B2118; --st3:#B8893B; --st3i:#2B2118; --st4:#8A6A2C; --st4i:#F5ECD9; --st5:#2B2118; --st5i:#F5ECD9; --st6:#1A130D; --st6i:#E2C58B;
+  --st1:#F5ECD9; --st1i:#2B2118; --st2:#E2C58B; --st2i:#2B2118; --st3:#B8893B; --st3i:#2B2118; --st4:#7A5C24; --st4i:#F5ECD9; --st5:#2B2118; --st5i:#F5ECD9; --st6:#1A130D; --st6i:#E2C58B;
   --f-head:"Cormorant Garamond",Georgia,"Times New Roman",serif; --w-head:700;
   --f-body:"Literata",Georgia,"Times New Roman",serif;
   --r:4px;
 }
 body{font-size:16.5px}
 .mega{letter-spacing:0;line-height:1.04}
-.hl{font-style:italic;padding:0 .2em .02em}
+.hl{padding:0 .2em .02em}
 .pill{border-width:1px}
 a.pill:hover,button.pill:hover{background:var(--ink);color:var(--bg)}
 .topbar .pill{color:var(--a1)}
@@ -308,7 +311,7 @@ a.pill:hover,button.pill:hover{background:var(--ink);color:var(--bg)}
 @media (min-width:980px){.hero-grid{grid-template-columns:1.15fr .85fr;align-items:end}.hero{padding-top:70px}}
 .hero h1{font-size:clamp(40px,10.4vw,86px)}
 .shelf{position:relative;display:flex;align-items:flex-end;gap:5px;padding:0 6px;height:270px;border-bottom:14px solid var(--ink);margin-bottom:34px}
-.spine{flex:1;min-width:0;border:0;padding:12px 0;border-radius:3px 3px 0 0;display:flex;align-items:center;justify-content:center;position:relative;transition:translate .3s cubic-bezier(.3,1.4,.5,1),background .2s}
+.spine{flex:1;min-width:0;border:0;padding:12px 0;border-radius:3px 3px 0 0;display:flex;align-items:center;justify-content:center;position:relative;transition:translate .3s cubic-bezier(.2,.8,.2,1),background .2s}
 .spine span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 clamp(15px,4.2vw,21px)/1 var(--f-head);letter-spacing:.02em;white-space:nowrap}
 .spine::before,.spine::after{content:"";position:absolute;left:5px;right:5px;height:2px;background:currentColor;opacity:.7}
 .spine::before{top:12px}.spine::after{bottom:12px}
@@ -316,7 +319,7 @@ a.pill:hover,button.pill:hover{background:var(--ink);color:var(--bg)}
 .sp1{height:92%;background:var(--a1);color:#E2C58B}
 .sp2{height:80%;background:var(--ink);color:#E2C58B}
 .sp3{height:66%;background:var(--a2);color:var(--ink)}
-.sp4{height:86%;background:#8A6A2C;color:var(--bg)}
+.sp4{height:86%;background:#7A5C24;color:var(--bg)}
 .sp5{height:72%;background:var(--a1);color:var(--bg)}
 .sp6{height:96%;background:var(--ink);color:var(--a2)}
 .sp7{height:78%;background:#E2C58B;color:var(--a1)}
@@ -330,7 +333,7 @@ a.pill:hover,button.pill:hover{background:var(--ink);color:var(--bg)}
 .icard:hover{translate:0 -6px;box-shadow:0 10px 0 -2px var(--a2)}
 .icard .tab{position:absolute;top:-13px;right:18px;background:var(--a1);color:var(--on-a1);font:600 14px/1 var(--f-head);padding:6px 12px;border-radius:3px 3px 0 0}
 .icard .big{font-size:30px;color:var(--a1)}
-.icard h3{font:700 30px/1.1 var(--f-head);margin:10px 0 10px;padding-bottom:10px;border-bottom:1.5px solid var(--a1)}
+.icard h3{font:700 26px/1.3 var(--f-head);margin:10px 0 10px;padding-bottom:10px;border-bottom:1.5px solid var(--a1)}
 .icard p{margin:0;font-size:16px;line-height:1.6}
 .icard b{color:var(--a1)}
 
@@ -372,7 +375,7 @@ a.pill:hover,button.pill:hover{background:var(--ink);color:var(--bg)}
 @media (min-width:1100px){.rules{grid-template-columns:repeat(4,1fr)}}
 .rule{border:1px solid rgba(226,197,139,.55);border-radius:var(--r);padding:18px;background:rgba(245,236,217,.06);transition:translate .25s,background .25s}
 .rule:hover{translate:0 -5px;background:rgba(245,236,217,.12)}
-.rule h3{display:flex;gap:8px;align-items:center;margin:0;font:600 15px/1.2 var(--f-body);opacity:.9}
+.rule h3{display:flex;gap:8px;align-items:center;margin:0;font:700 26px/1.3 var(--f-head)}
 .rule .big-de{font:700 36px/1 var(--f-head);color:#E2C58B;margin:12px 0 10px}
 .rule p{margin:0 0 8px;font-size:15px;line-height:1.55}
 .rule b{color:#E2C58B}
@@ -394,7 +397,7 @@ a.pill:hover,button.pill:hover{background:var(--ink);color:var(--bg)}
 .ccard header{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1.5px solid var(--a1)}
 .ccard .no{font:600 15px/1 var(--f-head);color:var(--mute)}
 .ccard header .ic{font-size:24px;color:var(--a1)}
-.ccard h3{margin:12px 0 2px;font:700 38px/1 var(--f-head);color:var(--a1)}
+.ccard h3{margin:12px 0 2px;font:700 26px/1.3 var(--f-head);color:var(--a1)}
 .ccard .tr{margin:0 0 10px;font-size:15px;color:var(--ink2)}
 .ccard .tr b{color:var(--a2)}
 .ex{list-style:none;margin:0;padding:0}
@@ -443,7 +446,7 @@ a.pill:hover,button.pill:hover{background:var(--ink);color:var(--bg)}
 .dopts button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;border:1.5px solid var(--a1);background:transparent;color:var(--a1);border-radius:3px;font:600 15px/1 var(--f-body);transition:background .2s,color .2s,translate .2s}
 .dopts button:hover:not(:disabled){background:var(--a1);color:var(--on-a1);translate:0 -2px}
 .dopts button.ok{background:var(--a2);border-color:var(--a2);color:var(--ink)}
-.dopts button.bad{background:var(--ink);border-color:var(--ink);color:var(--bg);opacity:.6}
+.dopts button.bad{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .dopts button:disabled{cursor:default}
 .dans{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:15px}
 .dans .ic{font-size:20px;color:var(--a2);margin-top:2px}
@@ -482,6 +485,7 @@ body{font-variant-numeric:lining-nums}
 .ccard .tr b{color:var(--a1)}
 *{font-variant-numeric:lining-nums!important}
 .plat .price .pill{color:inherit}
+.formula b{color:var(--a1)}
 
 </style>
 
@@ -561,8 +565,7 @@ body{font-variant-numeric:lining-nums}
   <div class="wrap">
     <a class="brand" href="#top"><img src="media/logo.webp" alt="" width="30" height="30"><b>stellas</b></a>
     <nav class="pills" style="margin:0">
-      <a class="pill" href="#platform">Платформа · 30 €</a>
-      
+      <a class="pill" href="#quiz"><svg class="ic"><use href="#i-trophy"/></svg> Тест</a>
     </nav>
   </div>
   <i class="prog" id="prog"></i>
@@ -578,8 +581,7 @@ body{font-variant-numeric:lining-nums}
       <div class="pills"><span class="pill">Уровень C1</span><span class="pill">8 предлогов</span><span class="pill">Всё + Genitiv</span></div>
       <div class="cta-row">
         <a class="btn" href="#catalog"><svg class="ic"><use href="#i-library-big"/></svg> Открыть каталог</a>
-        <a class="btn ghost" href="#platform">340+ таких гайдов</a>
-        
+        <a class="btn ghost" href="#route"><svg class="ic"><use href="#i-signpost"/></svg> Маршрут</a>
       </div>
     </div>
     <div class="shelf" id="shelf" aria-label="Полка с восемью предлогами">
@@ -803,7 +805,7 @@ body{font-variant-numeric:lining-nums}
     <h2 class="mega s">Детектор: <span class="hl">какой предлог по смыслу</span></h2>
     <p class="lede">Предложение заходит сверху и проходит вопросы по очереди. На первом “да” детектор выдаёт карточку.</p>
     <div class="flow rv" data-flow='[{"t":"___ der Krise reagieren wir sofort.","hit":0,"out":"angesichts","a":"Angesichts der Krise reagieren wir sofort."},{"t":"___ des Festes gab es Musik.","hit":1,"out":"anlässlich","a":"Anlässlich des Festes gab es Musik."},{"t":"___ der Kritik blieb er ruhig.","hit":2,"out":"ungeachtet","a":"Ungeachtet der Kritik blieb er ruhig."},{"t":"___ des Parks ist ein See.","hit":3,"out":"unweit","a":"Unweit des Parks ist ein See."},{"t":"___ des Hauses ist ein Wald.","hit":3,"out":"oberhalb","a":"Oberhalb des Hauses ist ein Wald."},{"t":"___ des Internets finden wir Infos.","hit":4,"out":"mithilfe","a":"Mithilfe des Internets finden wir Infos."},{"t":"___ Tests wurden Daten geprüft.","hit":4,"out":"mittels","a":"Mittels Tests wurden Daten geprüft."},{"t":"___ des Projekts gibt es Pläne.","hit":5,"out":"hinsichtlich","a":"Hinsichtlich des Projekts gibt es Pläne."}]'>
-      <h5><svg class="ic"><use href="#i-scan-search"/></svg>Детектор смысла</h5>
+      <p class="fh"><svg class="ic"><use href="#i-scan-search"/></svg>Детектор смысла</p>
       <div class="fchip"><span class="fq" lang="de">___ der Krise reagieren wir sofort.</span><span class="fa" lang="de"></span></div>
       <div class="fn"><div class="fqq"><svg class="ic"><use href="#i-cloud-lightning"/></svg>Есть обстоятельство, из-за которого действуем?</div><span class="res">angesichts</span></div>
       <div class="fno">нет</div>
@@ -889,182 +891,18 @@ body{font-variant-numeric:lining-nums}
 </section>
 
 
-
-
-<div class="band-wrap" aria-hidden="true"><div class="band"><div class="track">
-  <span>Немецкий без воды <svg class="dot"><use href="#mk"/></svg> stellas <svg class="dot"><use href="#mk"/></svg> A0 → C1 <svg class="dot"><use href="#mk"/></svg></span>
-  <span>Немецкий без воды <svg class="dot"><use href="#mk"/></svg> stellas <svg class="dot"><use href="#mk"/></svg> A0 → C1 <svg class="dot"><use href="#mk"/></svg></span>
-</div></div></div>
-
-<section class="plat" id="platform">
+<section class="outro">
   <div class="wrap">
-    <h2 class="mega">340+ гайдов. <span class="hl">1 платформа.</span></h2>
-    <div class="pills"><span class="pill">Платформа Stellas A0–C1</span></div>
-    <p class="lede rv">Этот гайд ты прочитал за 7 минут. На платформе таких 340. Каждый коротко, с видео, упражнением и разбором ответов.</p>
-
-    <div class="nums">
-      <div class="num"><b class="count" data-to="340">340</b><span>гайдов от A0 до C1</span></div>
-      <div class="num"><b class="count" data-to="7500">7500</b><span>слов с озвучкой</span></div>
-      <div class="num"><b class="count" data-to="100">100</b><span>студентов в клубах</span></div>
-    </div>
-
-    <div class="story rv">
-      <p>Знаю, как ты учишь сейчас.</p>
-      <p>Одна тема на YouTube. Вторая в Телеграме. Третья в “Избранном” среди 200 скринов. Таблица падежей из 2014 года, где половина с ошибками.</p>
-      <p>Через месяц не помнишь, где что лежит. Мотивация тоже ушла.</p>
-      <p><b>С головой у тебя всё в порядке. Просто нет системы.</b></p>
-    </div>
-
-    <div class="pain">
-      <div class="rv">
-        <h5>Сейчас</h5>
-        <h3>Хаос</h3>
-        <ul>
-          <li><svg class="ic"><use href="#i-layers"/></svg>14 вкладок и три сайта, которые спорят друг с другом</li>
-          <li><svg class="ic"><use href="#i-wallet"/></svg>Репетитор берёт за час столько, сколько стоит вся платформа</li>
-          <li><svg class="ic"><use href="#i-clock"/></svg>Курсы в 18:00, а у тебя смена или ребёнок</li>
-          <li><svg class="ic"><use href="#i-brain"/></svg>Учишь слова списками и забываешь через неделю</li>
-          <li><svg class="ic"><use href="#i-graduation-cap"/></svg>Экзамен стоит сотни евро. Пересдача столько же</li>
-        </ul>
-      </div>
-      <div class="yes rv">
-        <h5>С Stellas</h5>
-        <h3>Система</h3>
-        <ul>
-          <li><svg class="ic"><use href="#i-route"/></svg>Всё в одном месте, от A0 до C1, по порядку</li>
-          <li><svg class="ic"><use href="#i-coffee"/></svg>30 € один раз. Доступ навсегда</li>
-          <li><svg class="ic"><use href="#i-wifi-off"/></svg>Пять минут в метро. Работает офлайн с телефона</li>
-          <li><svg class="ic"><use href="#i-audio-lines"/></svg>7500+ слов с озвучкой, транскрипцией и флеш-картами</li>
-          <li><svg class="ic"><use href="#i-circle-check"/></svg>Экзамены: Goethe, telc, ÖSD, TestDaF, DTZ</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="ladder rv" id="ladder">
-      <h5><svg class="ic"><use href="#i-chart-line"/></svg>Путь по уровням, всё внутри</h5>
-      <div class="steps">
-        <span class="me" id="me"></span>
-        <div class="step" style="height:22%;background:var(--st1);color:var(--st1i)">A0</div>
-        <div class="step" style="height:36%;background:var(--st2);color:var(--st2i)">A1</div>
-        <div class="step" style="height:50%;background:var(--st3);color:var(--st3i)">A2</div>
-        <div class="step" style="height:66%;background:var(--st4);color:var(--st4i)">B1</div>
-        <div class="step" style="height:82%;background:var(--st5);color:var(--st5i)">B2</div>
-        <div class="step" style="height:100%;background:var(--st6);color:var(--st6i)">C1</div>
-      </div>
-    </div>
-
-    <div class="boxes" id="boxes">
-      <div class="bx b1"><svg class="ic bxi"><use href="#i-book-open"/></svg><h4>Грамматика</h4><p>340+ гайдов. Объяснение, видео, упражнение, разбор</p><span class="vert">stellas</span></div>
-      <div class="bx b2"><svg class="ic bxi"><use href="#i-audio-lines"/></svg><h4>Слова</h4><p>7500+ с озвучкой и транскрипцией</p><span class="vert">stellas</span></div>
-      <div class="bx b3"><svg class="ic bxi"><use href="#i-bot"/></svg><h4>Gemini-приложения</h4><p>Текст, диалоги, тест и чат с ИИ</p><span class="vert">stellas</span></div>
-      <div class="bx b4"><svg class="ic bxi"><use href="#i-graduation-cap"/></svg><h4>Экзамены</h4><p>Goethe · telc · ÖSD · TestDaF · DTZ</p><span class="vert">stellas</span></div>
-      <div class="bx b5"><svg class="ic bxi"><use href="#i-calendar-check"/></svg><h4>Трекер</h4><p>Ставишь цель, видишь прогресс</p><span class="vert">stellas</span></div>
-      <div class="bx b6"><svg class="ic bxi"><use href="#i-clapperboard"/></svg><h4>Фильмы и книги</h4><p>Уже отсортированы по уровню</p><span class="vert">stellas</span></div>
-      <div class="bx b7"><svg class="ic bxi"><use href="#i-stethoscope"/></svg><h4>Лексика для жизни</h4><p>Врач, банк, квартира, магазин</p><span class="vert">stellas</span></div>
-      <div class="bx b8"><svg class="ic bxi"><use href="#i-briefcase"/></svg><h4>Работа</h4><p>Собеседование, склад, отель, гастро</p><span class="vert">stellas</span></div>
-    </div>
-
-    <div class="heat">
-      <div class="rv">
-        <h3 class="mega s" style="font-size:clamp(28px,7vw,48px)">5 минут в день. <span class="hl">Видно сразу.</span></h3>
-        <div class="pills"><span class="pill"><svg class="ic"><use href="#i-calendar-days"/></svg>Трекер на 5 недель</span></div>
-        <p class="lede" style="max-width:34ch">Закрашиваешь день, когда позанимался. Пропустил, и дырка в сетке смотрит на тебя.</p>
-      </div>
-      <div class="grid35" id="grid35" aria-hidden="true"></div>
-    </div>
-
-    <div class="showcase">
-      <div>
-        <div class="phone"><video class="vid" muted loop playsinline preload="none" data-poster="media/app-mobile.jpg"><source src="media/app-mobile.mp4" type="video/mp4"></video></div>
-        <p class="fcap" style="text-align:center;margin-top:16px"><b>С телефона.</b> Карточки, озвучка, прогресс. Пять минут в очереди тоже считаются.</p>
-      </div>
-      <div class="frames">
-        <div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Stellas · Der, Die, Das</span></div><video class="vid" muted loop playsinline preload="none" data-poster="media/derdiedas.jpg"><source src="media/derdiedas.mp4" type="video/mp4"></video></div><p class="fcap"><b>Herr Der, Frau Die, Baby Das.</b> Роды как персонажи. Запоминаются сами.</p></div>
-        <div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Gemini · Vokabeln</span></div><video class="vid" muted loop playsinline preload="none" data-poster="media/gemini.jpg"><source src="media/gemini.mp4" type="video/mp4"></video></div><p class="fcap"><b>Каждое слово с озвучкой.</b> Нажал и услышал.</p></div>
-      </div>
-    </div>
-
-    <div class="gem">
-      <div class="rv">
-        <h3 class="mega s" style="font-size:clamp(30px,7.6vw,52px)">Гайд, который <span class="hl">работает как приложение.</span></h3>
-        <div class="pills"><span class="pill"><svg class="ic"><use href="#i-sparkles"/></svg>Новое: Gemini-гайды B1–C1</span></div>
-        <p class="lede" style="max-width:34ch">Под каждую экзаменационную тему TestDaF, Goethe C1 и telc.</p>
-      </div>
-      <dl class="spec rv">
-        <div><dt><svg class="ic"><use href="#i-library"/></svg>Словарь</dt><dd>20+ слов и 15 фраз B2–C1. МФА, примеры, озвучка у каждого</dd></div>
-        <div><dt><svg class="ic"><use href="#i-newspaper"/></svg>Текст</dt><dd>4–5 абзацев как из немецкой газеты. Нажал на предложение, получил перевод</dd></div>
-        <div><dt><svg class="ic"><use href="#i-messages-square"/></svg>Диалоги</dt><dd>Три штуки. От болтовни до конфликта</dd></div>
-        <div><dt><svg class="ic"><use href="#i-list-checks"/></svg>Тест</dt><dd>6 вопросов с разбором нюанса</dd></div>
-        <div><dt><svg class="ic"><use href="#i-message-circle"/></svg>Чат с ИИ</dt><dd>Выбираешь собеседника и пишешь на немецком. Он отвечает в образе</dd></div>
-      </dl>
-    </div>
-
-    <div class="showcase" style="grid-template-columns:1fr">
-      <div class="browser rv"><div class="bar"><i></i><i></i><i></i><span>Stellas · Лексика по ситуациям</span></div><video class="vid" muted loop playsinline preload="none" data-poster="media/lexika.jpg"><source src="media/lexika.mp4" type="video/mp4"></video></div>
-    </div>
-
-    <div class="shots" aria-label="Скриншоты платформы">
-      <figure class="shot s1"><img src="media/p4-words.webp" alt="Карточки слов с кнопкой озвучки" loading="lazy"><figcaption>Слова по темам</figcaption></figure>
-      <figure class="shot s2"><img src="media/p5-builder.webp" alt="Конструктор предложений" loading="lazy"><figcaption>Собери фразу сам</figcaption></figure>
-      <figure class="shot s3"><img src="media/p6-tracker.webp" alt="Трекер прогресса в Notion" loading="lazy"><figcaption>Трекер прогресса</figcaption></figure>
-      <figure class="shot s4"><img src="media/p8-situations.webp" alt="Лексика по жизненным ситуациям" loading="lazy"><figcaption>Врач, касса, транспорт</figcaption></figure>
-    </div>
-
-    <h3 class="mega s" style="font-size:clamp(30px,7.6vw,52px);margin-top:48px">Что говорят <span class="hl">студенты</span></h3>
-    <div class="pills"><span class="pill"><svg class="ic"><use href="#i-camera"/></svg>Отзывы без фотошопа</span></div>
-    <div class="revs">
-      <img src="media/r5.webp" alt="Отзыв студента о платформе" loading="lazy">
-      <img src="media/r1.webp" alt="Отзыв студента о платформе" loading="lazy">
-      <img src="media/r3.webp" alt="Отзыв студента о платформе" loading="lazy">
-      <img src="media/r2.webp" alt="Отзыв студента о платформе" loading="lazy">
-      <img src="media/r4.webp" alt="Отзыв студента о платформе" loading="lazy">
-    </div>
-
-    <h3 class="mega s" id="price" style="margin-top:52px">Меньше, чем <span class="hl">один урок</span> с репетитором.</h3>
-    <div class="pills"><span class="pill"><svg class="ic"><use href="#i-coins"/></svg>Цена один раз</span></div>
-    <div class="prices">
-      <article class="price pa rv">
-        <h3>A0–A2</h3>
-        <div class="pills"><span class="pill">С нуля</span><span class="pill">для старта</span></div>
-        <div class="amount">20 €</div>
-        <dl class="spec"><div><dt>Для кого</dt><dd>Кто начинает с алфавита</dd></div><div><dt>Внутри</dt><dd>Грамматика, лексика, фразы для жизни, трекер</dd></div><div><dt>Доступ</dt><dd>Навсегда</dd></div></dl>
-        <a class="btn" href="https://app.lava.top/801303618?tabId=products&sort=published" target="_blank" rel="noopener">Забрать A0–A2</a>
-      </article>
-      <article class="price pb rv">
-        <h3>B1–C1</h3>
-        <div class="pills"><span class="pill">Уже в теме</span><span class="pill">экзамены</span></div>
-        <div class="amount">20 €</div>
-        <dl class="spec"><div><dt>Для кого</dt><dd>Кто готовится к B1, B2 или C1</dd></div><div><dt>Внутри</dt><dd>Gemini-приложения, раздел экзаменов, сложная грамматика</dd></div><div><dt>Доступ</dt><dd>Навсегда</dd></div></dl>
-        <a class="btn" href="https://app.lava.top/801303618?tabId=products&sort=published" target="_blank" rel="noopener">Забрать B1–C1</a>
-      </article>
-      <article class="price pc rv">
-        <span class="flag">Выгоднее</span>
-        <h3>A0–C1</h3>
-        <div class="pills"><span class="pill">Обе платформы</span><span class="pill">+ A0–A2 на украинском</span></div>
-        <div class="amount">30 € <s>40 €</s></div>
-        <dl class="spec"><div><dt>Для кого</dt><dd>Кто хочет пройти весь путь и не платить дважды</dd></div><div><dt>Внутри</dt><dd>340+ гайдов, 7500+ слов, экзамены, фильмы и книги, трекер</dd></div><div><dt>Обновления</dt><dd>Бесплатно. Навсегда</dd></div></dl>
-        <a class="btn big" href="https://app.lava.top/801303618?tabId=products&sort=published" target="_blank" rel="noopener">Забрать всё за 30 € →</a>
-      </article>
-    </div>
-    <p class="fine">Платформа работает в Notion. Скачиваешь приложение на телефон или ноутбук и заходишь даже без интернета. Цену планируем поднять после новых обновлений. Кто уже купил, получает все обновления бесплатно. Вопросы пиши в Telegram: <a href="https://t.me/stellasdeutsch" target="_blank" rel="noopener">@stellasdeutsch</a></p>
-
-    <div class="final">
-      <h2 class="mega">Genitiv ты уже понял. <span class="hl">Осталось 339.</span></h2>
-      <p class="lede">Это просто язык. Держи его на губах, голова пусть отдыхает.</p>
-      <div class="cta-row"><a class="btn big" href="https://app.lava.top/801303618?tabId=products&sort=published" target="_blank" rel="noopener">Хочу систему →</a></div>
-    </div>
+    <h2 class="mega">Genitiv ты уже понял. <span class="hl">Восемь карточек в ящике.</span></h2>
+    <p class="lede">Вернись через три дня и пройди тест ещё раз. Повторение сильнее новых тем. В разговоре хватает mit. В письме нужен mithilfe.</p>
+    <div class="cta-row"><a class="btn big" href="#quiz"><svg class="ic"><use href="#i-rotate-ccw"/></svg> К тесту</a><a class="btn ghost" href="#route"><svg class="ic"><use href="#i-signpost"/></svg> Маршрут</a></div>
   </div>
 </section>
+
 
 </main>
 
 <footer><div class="wrap"><span>Stellas · немецкий без воды</span><span>Гайд: предлоги с Genitiv · 2026</span></div></footer>
-
-
-<div class="dock" id="dock" aria-hidden="true">
-  <p><b>30 €</b>A0–C1 · навсегда</p>
-  <a class="btn" href="https://app.lava.top/801303618?tabId=products&sort=published" target="_blank" rel="noopener" tabindex="-1">Забрать платформу →</a>
-</div>
 
 
 <script>
@@ -1072,7 +910,6 @@ window.QUIZ = {
   hint: 'Выбери вариант. Каталог подглядывать можно, но лучше без него.',
   hintIcon: 'i-lightbulb',
   colors: ['#6B1E2E','#B8893B','#2B2118','#E2C58B','#F5ECD9'],
-  adLink: 'Ещё 339 тем →',
   msgs: ['Шесть из шести. Можешь писать в Magistrat без словаря.', 'Почти. Перечитай блок про окончания: des и der любят путать.', 'Нормально для первого раза. Пролистай каталог и попробуй ещё раз.'],
   items: [
     {q:'___ der hohen Kosten überlegen wir es uns noch einmal.', o:['Angesichts','Oberhalb','Mittels'], c:0, x:'Высокие расходы это обстоятельство, из-за которого мы передумываем. Обстоятельство = angesichts.'},
@@ -1089,7 +926,7 @@ window.siteInit = function(api){
 
   /* hero shelf: spines slide in, hover handled in CSS */
   if(G && !reduce){
-    G.from('.spine', {yPercent:110, duration:.9, ease:'back.out(1.4)', stagger:.07, delay:.2});
+    G.from('.spine', {yPercent:110, duration:.9, ease:'power3.out', stagger:.07, delay:.2});
   }
 
   /* catalogue filter */
@@ -1100,7 +937,7 @@ window.siteInit = function(api){
       fb.forEach(function(x){ x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
       cards.forEach(function(c){ c.classList.toggle('dim', f !== 'all' && c.dataset.k !== f); });
       var hit = cards.filter(function(c){ return f === 'all' || c.dataset.k === f; });
-      if(G && !reduce) G.fromTo(hit, {y:14}, {y:0, duration:.5, ease:'back.out(2)', stagger:.05});
+      if(G && !reduce) G.fromTo(hit, {y:14}, {y:0, duration:.5, ease:'power3.out', stagger:.05});
     });
   });
 
@@ -1139,7 +976,7 @@ window.siteInit = function(api){
         b.addEventListener('click', function(){
           var k = +b.dataset.k, ok = k === d.c;
           b.classList.add(ok ? 'ok' : 'bad');
-          if(!ok){ if(G && !reduce) G.fromTo(b, {x:-6}, {x:0, duration:.45, ease:'elastic.out(1.2,.25)'}); return; }
+          if(!ok){ if(G && !reduce) G.fromTo(b, {x:-6}, {x:0, duration:.45, ease:'power3.out'}); return; }
           $$('.dopts button', card).forEach(function(x){ x.disabled = true; });
           var full = d.s.replace(/___ \([^)]*\)/, d.a);
           $('.ds', card).innerHTML = full.replace(d.a, '<b>'+d.a+'</b>');
@@ -1158,7 +995,6 @@ window.siteInit = function(api){
 function guideInit(){
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var G = window.gsap && window.ScrollTrigger ? window.gsap : null;
-  var AD = !!document.getElementById('platform');
   if(G){
     try{ G.registerPlugin(ScrollTrigger); window.SplitText && G.registerPlugin(SplitText); window.MotionPathPlugin && G.registerPlugin(MotionPathPlugin); }catch(e){ G = null; }
   }
@@ -1223,17 +1059,17 @@ function guideInit(){
     $$('.mega').forEach(function(h){
       var targets = h;
       if(ST){ try{ var sp = new SplitText(h, {type:'words', wordsClass:'wd'}); targets = sp.words; }catch(e){} }
-      G.from(targets, {yPercent:40, opacity:0, duration:.7, ease:'power3.out', stagger:.04, scrollTrigger:{trigger:h, start:'top 90%', once:true}});
+      G.from(targets, {yPercent:30, duration:.7, ease:'power3.out', stagger:.04, scrollTrigger:{trigger:h, start:'top 90%', once:true}});
       $$('.hl', h).forEach(function(hl){
-        G.from(hl, {rotation:-8, scale:1.15, duration:.8, ease:'back.out(2)', delay:.25, scrollTrigger:{trigger:h, start:'top 90%', once:true}});
+        G.from(hl, {scale:1.08, duration:.8, ease:'power3.out', delay:.25, scrollTrigger:{trigger:h, start:'top 90%', once:true}});
       });
     });
     G.set('.rv', {y:40});
     ScrollTrigger.batch('.rv', {start:'top 95%', once:true, onEnter:function(b){ G.to(b, {y:0, duration:.9, ease:'power3.out', stagger:.08}); }});
     $$('.stg').forEach(function(g){
-      G.from(g.children, {y:30, scale:.95, duration:.7, ease:'back.out(1.6)', stagger:.07, scrollTrigger:{trigger:g, start:'top 90%', once:true}});
+      G.from(g.children, {y:30, duration:.7, ease:'power3.out', stagger:.07, scrollTrigger:{trigger:g, start:'top 90%', once:true}});
     });
-    ScrollTrigger.batch('.bx', {start:'top 92%', once:true, onEnter:function(b){ G.from(b, {y:50, duration:.8, ease:'back.out(1.6)', stagger:.07}); }});
+    ScrollTrigger.batch('.bx', {start:'top 92%', once:true, onEnter:function(b){ G.from(b, {y:50, duration:.8, ease:'power3.out', stagger:.07}); }});
   } else if('IntersectionObserver' in window && !reduce){
     var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }); }, {rootMargin:'0px 0px 8% 0px', threshold:.12});
     $$('.rv,.stg').forEach(function(el){ io.observe(el); });
@@ -1242,7 +1078,7 @@ function guideInit(){
   if(G && !reduce){
     var pg = $('#prog'); if(pg) G.to(pg, {scaleX:1, ease:'none', scrollTrigger:{trigger:'main', start:'top top', end:'bottom bottom', scrub:.3}});
     var rf = $('#rtFill'); if(rf) G.fromTo(rf, {scaleY:0}, {scaleY:1, ease:'none', scrollTrigger:{trigger:'#route', start:'top 75%', end:'bottom 40%', scrub:.5}});
-    if($('#route')) G.from('#route .stop .dot', {scale:.3, duration:.6, ease:'back.out(3)', stagger:.08, scrollTrigger:{trigger:'#route', start:'top 85%', once:true}});
+    if($('#route')) G.from('#route .stop .dot', {scale:.3, duration:.6, ease:'power3.out', stagger:.08, scrollTrigger:{trigger:'#route', start:'top 85%', once:true}});
     $$('.track').forEach(function(tr){
       var dir = tr.closest('.band.b2') ? 1 : -1;
       var loop = G.fromTo(tr, {xPercent: dir<0 ? 0 : -50}, {xPercent: dir<0 ? -50 : 0, duration:28, ease:'none', repeat:-1});
@@ -1262,7 +1098,7 @@ function guideInit(){
     });
     var steps = $$('#ladder .step'), me = $('#me');
     if(steps.length && me){
-      G.from(steps, {scaleY:.15, duration:.9, ease:'elastic.out(1,.6)', stagger:.1, scrollTrigger:{trigger:'#ladder', start:'top 85%', once:true}});
+      G.from(steps, {scaleY:.15, duration:.9, ease:'power3.out', stagger:.1, scrollTrigger:{trigger:'#ladder', start:'top 85%', once:true}});
       var htl = G.timeline({repeat:-1, repeatDelay:1.2, paused:true});
       var pos = function(i){ var s = steps[i], p = s.parentNode.getBoundingClientRect(), r = s.getBoundingClientRect(); return {x:r.left - p.left + r.width/2 - 15, y:r.top - p.top - 34}; };
       var buildHop = function(){
@@ -1289,7 +1125,7 @@ function guideInit(){
     }
     function run(){
       reset(); var s = scen[si]; fq.textContent = s.t;
-      if(G) G.fromTo(fq, {y:-14, scale:.92}, {y:0, scale:1, duration:.5, ease:'back.out(2.5)'});
+      if(G) G.fromTo(fq, {y:-14, scale:.92}, {y:0, scale:1, duration:.5, ease:'power3.out'});
       for(var i=0;i<=s.hit;i++){
         (function(i){
           timers.push(setTimeout(function(){
@@ -1300,7 +1136,7 @@ function guideInit(){
               var r = $('.res', nodes[i]);
               if(s.out && r){ r.textContent = s.out; }
               fa.textContent = '→ ' + s.a; fa.classList.add('on');
-              if(G && r) G.fromTo(r, {scale:.6}, {scale:1.1, duration:.6, ease:'elastic.out(1,.45)'});
+              if(G && r) G.fromTo(r, {scale:.6}, {scale:1.1, duration:.6, ease:'power3.out'});
             }
           }, 500 + i*750));
         })(i);
@@ -1323,7 +1159,7 @@ function guideInit(){
       '<div class="qo">' + it.o.map(function(o,i){ return '<button type="button" lang="de" data-i="'+i+'">'+o+'</button>'; }).join('') + '</div>' +
       '<div class="qx" id="qx"><svg class="ic"><use href="#'+(C.hintIcon||'i-lightbulb')+'"/></svg><span>' + (C.hint||'Выбери вариант.') + '</span></div>';
     $$('.qo button', qz).forEach(function(b){ b.onclick = function(){ answer(+b.dataset.i); }; });
-    if(G && !reduce) G.from($$('.qo button', qz), {y:16, scale:.94, duration:.5, ease:'back.out(2)', stagger:.06});
+    if(G && !reduce) G.from($$('.qo button', qz), {y:16, scale:.94, duration:.5, ease:'power3.out', stagger:.06});
   }
   function burstConfetti(n){
     if(!G || reduce) return;
@@ -1337,7 +1173,7 @@ function guideInit(){
     var it = Q[qi], ok = i===it.c; res[qi] = ok;
     $$('.qo button', qz).forEach(function(b){ b.disabled = true; var k=+b.dataset.i; if(k===it.c) b.classList.add('ok'); else if(k===i) b.classList.add('bad'); });
     var chosen = $$('.qo button', qz)[i];
-    if(G && !reduce){ ok ? G.fromTo(chosen, {scale:.88}, {scale:1, duration:.6, ease:'elastic.out(1,.4)'}) : G.fromTo(chosen, {x:-8}, {x:0, duration:.5, ease:'elastic.out(1.2,.2)'}); }
+    if(G && !reduce){ ok ? G.fromTo(chosen, {scale:.88}, {scale:1, duration:.6, ease:'power3.out'}) : G.fromTo(chosen, {x:-8}, {x:0, duration:.5, ease:'power3.out'}); }
     $('#blank').textContent = it.o[it.c];
     var qx = $('#qx'); qx.classList.toggle('bad', !ok);
     qx.innerHTML = '<svg class="ic"><use href="#i-' + (ok?'circle-check':'circle-x') + '"/></svg><span>' + (ok ? '<b>Верно.</b> ' : '<b>Мимо.</b> ') + it.x + '</span>';
@@ -1352,11 +1188,11 @@ function guideInit(){
   function done(){
     var s = res.filter(Boolean).length, n = Q.length;
     var msg = s===n ? C.msgs[0] : s>=n-2 ? C.msgs[1] : C.msgs[2];
-    var link = AD ? '<a class="btn ghost" href="#platform">'+C.adLink+'</a>' : '<a class="btn ghost" href="#cheat">Шпаргалка <svg class="ic"><use href="#i-arrow-right"/></svg></a>';
+    var link = '<a class="btn ghost" href="#cheat">Шпаргалка <svg class="ic"><use href="#i-arrow-right"/></svg></a>';
     qz.innerHTML = bar() + '<div class="qres"><div class="score">'+s+'/'+n+' <svg class="ic"><use href="#i-trophy"/></svg></div><p class="qq" style="margin-top:6px">'+msg+'</p>' +
       '<div class="cta-row"><button type="button" class="btn" id="again"><svg class="ic"><use href="#i-rotate-ccw"/></svg> Ещё раз</button>' + link + '</div></div>';
     $('#again').onclick = function(){ qi = 0; res = []; drawQ(); };
-    if(G && !reduce){ G.from('.qres .score', {scale:.4, duration:1, ease:'elastic.out(1,.4)'}); burstConfetti(s*6); }
+    if(G && !reduce){ G.from('.qres .score', {scale:.4, duration:1, ease:'power3.out'}); burstConfetti(s*6); }
   }
   if(qz && Q.length) drawQ();
 
@@ -1365,7 +1201,7 @@ function guideInit(){
   if(grid){
     var lv = [0,1,2,3,3,2,0, 1,3,3,2,3,1,2, 3,3,0,3,3,3,2, 2,3,3,3,1,3,3, 3,3,3,2,3,3,3];
     grid.innerHTML = lv.map(function(v){ return '<i class="' + (v ? 'l'+v : '') + '"></i>'; }).join('');
-    if(G && !reduce) G.from($$('i', grid), {scale:.3, duration:.5, ease:'back.out(2.5)', stagger:{each:.025, from:'start'}, scrollTrigger:{trigger:grid, start:'top 88%', once:true}});
+    if(G && !reduce) G.from($$('i', grid), {scale:.3, duration:.5, ease:'power3.out', stagger:{each:.025, from:'start'}, scrollTrigger:{trigger:grid, start:'top 88%', once:true}});
   }
 
   /* videos (ad) */
@@ -1374,15 +1210,6 @@ function guideInit(){
   $$('video.vid').forEach(function(v){
     whenVisible(v, function(){ try{ v.preload='auto'; var p = v.play(); p && p.catch(function(){}); }catch(e){} }, function(){ try{ v.pause(); }catch(e){} });
   });
-
-  /* sticky dock (ad) */
-  var dock = $('#dock'), priceSec = $('.prices'), hero = $('.hero');
-  if(dock && priceSec && hero && 'IntersectionObserver' in window){
-    var pastHero = false, atPrice = false;
-    var upd = function(){ var s = pastHero && !atPrice; dock.classList.toggle('show', s); dock.setAttribute('aria-hidden', !s); $('a', dock).tabIndex = s ? 0 : -1; };
-    new IntersectionObserver(function(es){ es.forEach(function(en){ pastHero = !en.isIntersecting && en.boundingClientRect.top < 0; upd(); }); }).observe(hero);
-    new IntersectionObserver(function(es){ es.forEach(function(en){ atPrice = en.isIntersecting; upd(); }); }).observe(priceSec);
-  }
 
   /* site-specific */
   if(typeof window.siteInit === 'function'){
